@@ -28,8 +28,10 @@ public class TaskController {
 
         // Parse status filter
         String normalizedStatus = null;
-        if (status != null && !status.isEmpty()) {
+        try {
             normalizedStatus = TaskStatus.valueOf(status.toUpperCase()).name();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body("Invalid status: " + status);
         }
 
         // Query complexity estimation for logging
